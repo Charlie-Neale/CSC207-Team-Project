@@ -11,6 +11,7 @@ public class Main {
                 .addGameSummaryView()
                 .addQuestionInputUseCase()
                 .addCreateTeamView()
+                .addLogInputUseCase()
                 .addStartGameUseCase()
                 .addMainMenuView()
                 .addMainMenuSwitchUseCase()
