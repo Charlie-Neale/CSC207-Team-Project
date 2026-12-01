@@ -7,6 +7,4 @@ import entity.RoundRecord;
  */
 public interface LogInputDataAccessInterface {
     RoundRecord getCurrentRoundRecord();
-
-    void setCurrentRoundRecord(RoundRecord roundRecord);
 }
