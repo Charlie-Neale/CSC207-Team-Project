@@ -4,8 +4,8 @@ import interface_adapter.create_teams.CreateTeamState;
 import interface_adapter.create_teams.CreateTeamViewModel;
 import interface_adapter.create_teams.CreateTeamViewModelListener;
 import interface_adapter.create_teams.StartGameController;
-import interface_adapter.game_running.GameRunningViewModel;
-import interface_adapter.game_running.LoadQuestionController;
+import java.awt.event.ActionEvent;
+import java.awt.event.KeyEvent;
 
 import javax.swing.*;
 import java.awt.*;
@@ -62,6 +62,16 @@ public class CreateTeamView extends JPanel implements CreateTeamViewModelListene
         );
         nextButton.setLayout(new BoxLayout(nextButton, BoxLayout.X_AXIS));
         nextButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        // Pressing Enter anywhere in this view clicks "Next"
+        this.getInputMap(JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT)
+                .put(KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, 0), "pressNext");
+        this.getActionMap().put("pressNext", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                nextButton.doClick();
+            }
+        });
 
 
 
