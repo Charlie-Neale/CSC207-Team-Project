@@ -64,7 +64,7 @@ public class CreateTeamView extends BaseView implements CreateTeamViewModelListe
                 nextButton.doClick();
             }
         });
-        
+
         this.add(teamNames);
         this.add(Box.createVerticalStrut(20));
         this.add(nextButton);
