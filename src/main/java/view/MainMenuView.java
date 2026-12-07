@@ -1,7 +1,5 @@
 package view;
 
-import interface_adapter.create_teams.CreateTeamViewModelListener;
-import interface_adapter.create_teams.StartGameController;
 import interface_adapter.main_menu.MainMenuSwitchController;
 import interface_adapter.main_menu.MainMenuViewModel;
 import interface_adapter.main_menu.MainMenuViewModelListener;
@@ -9,7 +7,7 @@ import interface_adapter.main_menu.MainMenuViewModelListener;
 import javax.swing.*;
 import java.awt.*;
 
-public class MainMenuView extends JPanel implements MainMenuViewModelListener {
+public class MainMenuView extends BaseView implements MainMenuViewModelListener {
     private final MainMenuViewModel mainMenuViewModel;
     private MainMenuSwitchController mainMenuSwitchController = null;
 
@@ -19,13 +17,7 @@ public class MainMenuView extends JPanel implements MainMenuViewModelListener {
         this.setUpDisplay();
     }
 
-    private void setUpDisplay() {
-        this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        // Main Title
-        ImageIcon familyFeudLogo = new ImageIcon("src/assets/logo.png");
-        final JLabel title = new JLabel(familyFeudLogo);
-        title.setAlignmentX(Component.CENTER_ALIGNMENT);
-
+    protected void addContent() {
         // Menu Buttons
         Font buttonFont = new Font("Bernard MT Condesned", Font.PLAIN, 36);
         final JButton startGameButton = createMenuButton("Start Game", buttonFont);
@@ -41,14 +33,9 @@ public class MainMenuView extends JPanel implements MainMenuViewModelListener {
                 }
         );
 
-        this.add(Box.createVerticalStrut(20));
-        this.add(title);
-        this.add(Box.createVerticalStrut(20));
         this.add(startGameButton);
         this.add(Box.createVerticalStrut(20));
         this.add(addQuestionsButton);
-        this.setBackground(Color.decode("#111B7C"));
-
     }
 
     private JButton createMenuButton(String buttonText, Font labelFont) {

@@ -10,7 +10,7 @@ import interface_adapter.game_running.LoadQuestionController;
 import javax.swing.*;
 import java.awt.*;
 
-public class CreateTeamView extends JPanel implements CreateTeamViewModelListener {
+public class CreateTeamView extends BaseView implements CreateTeamViewModelListener {
     private final CreateTeamViewModel createTeamViewModel;
     private StartGameController startGameController = null;
 
@@ -24,20 +24,12 @@ public class CreateTeamView extends JPanel implements CreateTeamViewModelListene
         this.setUpDisplay();
     }
 
-    private void setUpDisplay() {
-        this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-
-        // Main Title
-        ImageIcon familyFeudLogo = new ImageIcon("src/assets/logo.png");
-        final JLabel title = new JLabel(familyFeudLogo);
-        title.setAlignmentX(Component.CENTER_ALIGNMENT);
-
+    protected void addContent() {
         // Team input sections
         final JPanel teamNames = new JPanel();
         teamNames.setLayout(new BoxLayout(teamNames, BoxLayout.X_AXIS));
         teamNames.setAlignmentX(Component.CENTER_ALIGNMENT);
-        teamNames.setBackground(Color.decode("#111B7C"));
-
+        teamNames.setBackground(BG_BLUE);
 
         final Font teamLabelFont = new Font("Bernard MT Condensed", Font.PLAIN, 36);
 
@@ -52,8 +44,8 @@ public class CreateTeamView extends JPanel implements CreateTeamViewModelListene
         nextButton.setText("Next");
         nextButton.setOpaque(true);
         nextButton.setBorderPainted(false);
-        nextButton.setBackground(Color.decode("#3048B6"));
-        nextButton.setForeground(Color.decode("#F9EFE7"));
+        nextButton.setBackground(FIELD_BLUE);
+        nextButton.setForeground(TEXT_WHITE);
         nextButton.setFont(teamLabelFont);
         nextButton.addActionListener(
                 evt -> {
@@ -63,15 +55,9 @@ public class CreateTeamView extends JPanel implements CreateTeamViewModelListene
         nextButton.setLayout(new BoxLayout(nextButton, BoxLayout.X_AXIS));
         nextButton.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-
-
-        this.add(Box.createVerticalStrut(20));
-        this.add(title);
-        this.add(Box.createVerticalStrut(20));
         this.add(teamNames);
         this.add(Box.createVerticalStrut(20));
         this.add(nextButton);
-        this.setBackground(Color.decode("#111B7C"));
     }
 
     private JPanel createTeamPanel(String labelText, JTextField input, Font labelFont) {
