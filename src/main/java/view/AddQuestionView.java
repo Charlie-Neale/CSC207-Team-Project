@@ -30,7 +30,7 @@ import javax.swing.SwingConstants;
  * Swing view panel allowing users to create and save questions along with
  * their answers, point values, and accepted variants.
  */
-public class AddQuestionView extends JPanel implements AddQuestionViewModelListener {
+public class AddQuestionView extends BaseView implements AddQuestionViewModelListener {
 
     private static final Color BG_BLUE = Color.decode("#111B7C");
     private static final Color FIELD_BLUE = Color.decode("#3048B6");
@@ -66,10 +66,8 @@ public class AddQuestionView extends JPanel implements AddQuestionViewModelListe
      * Initializes and arranges all components (logo, title, question input, answer
      * fields, and buttons).
      */
-    private void setUpDisplay() {
+    protected void addHeader() {
         this.setSize(1000, 600);
-        this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        this.setBackground(BG_BLUE);
 
         final JPanel headerPanel = new JPanel(new BorderLayout());
         headerPanel.setBackground(BG_BLUE);
@@ -91,6 +89,13 @@ public class AddQuestionView extends JPanel implements AddQuestionViewModelListe
         headerPanel.add(title, BorderLayout.CENTER);
         headerPanel.add(rightSpacer, BorderLayout.EAST);
 
+        this.add(Box.createRigidArea(new Dimension(0, 15)));
+        this.add(headerPanel);
+        this.add(Box.createRigidArea(new Dimension(0, 10)));
+    }
+
+    @Override
+    protected void addContent() {
         countLabel.setFont(new Font("Franklin Gothic Demi", Font.PLAIN, 15));
         countLabel.setForeground(TEXT_WHITE);
         countLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -165,9 +170,7 @@ public class AddQuestionView extends JPanel implements AddQuestionViewModelListe
         buttonPanel.add(backButton, BorderLayout.WEST);
         buttonPanel.add(saveButton, BorderLayout.EAST);
 
-        this.add(Box.createRigidArea(new Dimension(0, 15)));
-        this.add(headerPanel);
-        this.add(Box.createRigidArea(new Dimension(0, 10)));
+
         this.add(countLabel);
         this.add(Box.createRigidArea(new Dimension(0, 15)));
         this.add(questionPanel);

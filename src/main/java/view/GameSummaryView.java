@@ -12,7 +12,7 @@ import java.awt.*;
  * The View shown at the end of the game: the result, the number of questions played,
  * and every guess grouped by round.
  */
-public class GameSummaryView extends JPanel implements GameSummaryViewModelListener {
+public class GameSummaryView extends BaseView implements GameSummaryViewModelListener {
 
     // Positions of each value in a row: {round, question, team, guess, correct, points}
     // No magic numbers
@@ -41,42 +41,41 @@ public class GameSummaryView extends JPanel implements GameSummaryViewModelListe
         this.setUpDisplay();
     }
 
-    /**
-     * Builds the layout: logo, result panel, and the scrollable list of rounds.
-     */
-    private void setUpDisplay() {
+    protected void addHeader() {
         this.setSize(1000, 600);
-        this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-
         ImageIcon familyFeudLogo = new ImageIcon("src/assets/logo.png");
         final JLabel title = new JLabel(familyFeudLogo);
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
+        this.add(title);
+    }
 
+    @Override
+    protected void addContent() {
         final JPanel resultPanel = new JPanel();
         resultPanel.setLayout(new BoxLayout(resultPanel, BoxLayout.Y_AXIS));
         resultLabel.setFont(new Font("Franklin Gothic Demi", Font.PLAIN, 24));
-        resultLabel.setForeground(Color.decode("#F9EFE7"));
+        resultLabel.setForeground(TEXT_WHITE);
         resultLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         questionCountLabel.setFont(new Font("Franklin Gothic Demi", Font.PLAIN, 18));
-        questionCountLabel.setForeground(Color.decode("#F9EFE7"));
+        questionCountLabel.setForeground(TEXT_WHITE);
         questionCountLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         resultPanel.add(resultLabel);
         resultPanel.add(questionCountLabel);
         resultPanel.setMaximumSize(new Dimension(1000, 70));
-        resultPanel.setBackground(Color.decode("#111B7C"));
+        resultPanel.setBackground(BG_BLUE);
 
         roundsPanel.setLayout(new BoxLayout(roundsPanel, BoxLayout.Y_AXIS));
-        roundsPanel.setBackground(Color.decode("#111B7C"));
+        roundsPanel.setBackground(BG_BLUE);
 
         final JScrollPane roundsScrollPane = new JScrollPane(roundsPanel);
         roundsScrollPane.setMaximumSize(new Dimension(900, 380));
         roundsScrollPane.getVerticalScrollBar().setUnitIncrement(16);
-        roundsScrollPane.setBackground(Color.decode("#111B7C"));
+        roundsScrollPane.setBackground(BG_BLUE);
 
         final JPanel mainMenuTriggerPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         JButton summaryTriggerButton = new JButton("Main Menu");
-        summaryTriggerButton.setBackground(Color.decode("#3048B6"));
-        summaryTriggerButton.setForeground(Color.decode("#F9EFE7"));
+        summaryTriggerButton.setBackground(FIELD_BLUE);
+        summaryTriggerButton.setForeground(TEXT_WHITE);
         summaryTriggerButton.setOpaque(true);
         summaryTriggerButton.setBorderPainted(false);
         summaryTriggerButton.addActionListener(
@@ -85,17 +84,14 @@ public class GameSummaryView extends JPanel implements GameSummaryViewModelListe
                 }
         );
         mainMenuTriggerPanel.add(summaryTriggerButton);
-        mainMenuTriggerPanel.setBackground(Color.decode("#111B7C"));
+        mainMenuTriggerPanel.setBackground(BG_BLUE);
 
-        this.add(title);
         this.add(Box.createRigidArea(new Dimension(0, 10)));
         this.add(resultPanel);
         this.add(Box.createRigidArea(new Dimension(0, 10)));
         this.add(roundsScrollPane);
         this.add(Box.createVerticalGlue());
         this.add(mainMenuTriggerPanel);
-        this.setBackground(Color.decode("#111B7C"));
-
     }
 
     /**

@@ -13,7 +13,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
 
-public class GameRunningView extends JPanel implements GameRunningViewModelListener {
+public class GameRunningView extends BaseView implements GameRunningViewModelListener {
 
     private final GameRunningViewModel gameRunningViewModel;
     private LoadQuestionController loadQuestionController = null;
@@ -36,39 +36,41 @@ public class GameRunningView extends JPanel implements GameRunningViewModelListe
         this.setUpDisplay();
     }
 
-    private void setUpDisplay() {
+    protected void addHeader() {
         this.setSize(1000, 600);
-        this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
         ImageIcon familyFeudLogo = new ImageIcon("src/assets/logo.png");
         final JLabel title = new JLabel(familyFeudLogo);
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
+        this.add(title);
+    }
 
+    @Override
+    protected void addContent() {
         JPanel questionPanel = new JPanel();
         questionLabel.setFont(new Font("Franklin Gothic Demi", Font.PLAIN, 24));
-        questionLabel.setForeground(Color.decode("#F9EFE7"));
+        questionLabel.setForeground(TEXT_WHITE);
         questionPanel.add(questionLabel);
         questionPanel.setMaximumSize(new Dimension(1000, 50));
-        questionPanel.setBackground(Color.decode("#111B7C"));
-
+        questionPanel.setBackground(BG_BLUE);
 
         final JPanel answers = new JPanel();
         answers.setLayout(new BoxLayout(answers, BoxLayout.X_AXIS));
-        answers.setBackground(Color.decode("#111B7C"));
+        answers.setBackground(BG_BLUE);
 
         final JPanel answersLeft = new JPanel();
         answersLeft.setLayout(new BoxLayout(answersLeft, BoxLayout.Y_AXIS));
-        answersLeft.setBackground(Color.decode("#111B7C"));
+        answersLeft.setBackground(BG_BLUE);
 
         final JPanel answersRight = new JPanel();
         answersRight.setLayout(new BoxLayout(answersRight, BoxLayout.Y_AXIS));
-        answersRight.setBackground(Color.decode("#111B7C"));
+        answersRight.setBackground(BG_BLUE);
 
 
         for (int i = 0; i < answerLabels.length; i++){
             answerLabels[i] = new JLabel("_");
             answerLabels[i].setFont(new Font("Franklin Gothic Demi", Font.PLAIN, 28));
-            answerLabels[i].setForeground(Color.decode("#F9EFE7"));
+            answerLabels[i].setForeground(TEXT_WHITE);
             answerLabels[i].setPreferredSize(new Dimension(100, 50));
             answerLabels[i].setHorizontalAlignment(SwingConstants.CENTER);
             if (i < answerLabels.length / 2) answersLeft.add(answerLabels[i]);
@@ -82,14 +84,14 @@ public class GameRunningView extends JPanel implements GameRunningViewModelListe
         //SUBMIT SON
         final JPanel inputPanel = new JPanel();
         JButton submitAnswerButton = new JButton("Submit");
-        submitAnswerButton.setBackground(Color.decode("#3048B6"));
-        submitAnswerButton.setForeground(Color.decode("#F9EFE7"));
+        submitAnswerButton.setBackground(FIELD_BLUE);
+        submitAnswerButton.setForeground(TEXT_WHITE);
         submitAnswerButton.setOpaque(true);
         submitAnswerButton.setBorderPainted(false);
-        answerInput.setForeground(Color.decode("#F9EFE7"));
-        answerInput.setBackground(Color.decode("#3048B6"));
+        answerInput.setForeground(TEXT_WHITE);
+        answerInput.setBackground(FIELD_BLUE);
         inputPanel.add(answerInput);
-        inputPanel.setBackground(Color.decode("#111B7C"));
+        inputPanel.setBackground(BG_BLUE);
 
         submitAnswerButton.addActionListener(
                 evt -> {
@@ -118,8 +120,8 @@ public class GameRunningView extends JPanel implements GameRunningViewModelListe
 
         final JPanel loadQuestionButtonPanel = new JPanel();
         JButton loadQuestionButton = new JButton("Load Question");
-        loadQuestionButton.setBackground(Color.decode("#3048B6"));
-        loadQuestionButton.setForeground(Color.decode("#F9EFE7"));
+        loadQuestionButton.setBackground(FIELD_BLUE);
+        loadQuestionButton.setForeground(TEXT_WHITE);
         loadQuestionButton.setOpaque(true);
         loadQuestionButton.setBorderPainted(false);
         loadQuestionButton.addActionListener(
@@ -128,13 +130,13 @@ public class GameRunningView extends JPanel implements GameRunningViewModelListe
                 }
         );
         loadQuestionButtonPanel.add(loadQuestionButton);
-        loadQuestionButtonPanel.setBackground(Color.decode("#111B7C"));
+        loadQuestionButtonPanel.setBackground(BG_BLUE);
 
 
         final JPanel summaryTriggerPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         JButton summaryTriggerButton = new JButton("Summary");
-        summaryTriggerButton.setBackground(Color.decode("#3048B6"));
-        summaryTriggerButton.setForeground(Color.decode("#F9EFE7"));
+        summaryTriggerButton.setBackground(FIELD_BLUE);
+        summaryTriggerButton.setForeground(TEXT_WHITE);
         summaryTriggerButton.setOpaque(true);
         summaryTriggerButton.setBorderPainted(false);
         summaryTriggerButton.addActionListener(
@@ -143,20 +145,20 @@ public class GameRunningView extends JPanel implements GameRunningViewModelListe
                 }
         );
         summaryTriggerPanel.add(summaryTriggerButton);
-        summaryTriggerPanel.setBackground(Color.decode("#111B7C"));
+        summaryTriggerPanel.setBackground(BG_BLUE);
         // Ok so this line i got claude cause there were some crazy clippings going on and i truely didnt know what to do.
         summaryTriggerPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, summaryTriggerPanel.getPreferredSize().height));
 
         final JPanel scorePanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 100, 5));
         team1ScoreLabel.setFont(new Font("Franklin Gothic Demi", Font.PLAIN, 24));
-        team1ScoreLabel.setForeground(Color.decode("#F9EFE7"));
+        team1ScoreLabel.setForeground(TEXT_WHITE);
         team2ScoreLabel.setFont(new Font("Franklin Gothic Demi", Font.PLAIN, 24));
-        team2ScoreLabel.setForeground(Color.decode("#F9EFE7"));
+        team2ScoreLabel.setForeground(TEXT_WHITE);
         scorePanel.add(team1ScoreLabel);
         scorePanel.add(team2ScoreLabel);
-        scorePanel.setBackground(Color.decode("#111B7C"));
+        scorePanel.setBackground(BG_BLUE);
         scorePanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 50));
-        this.add(title);
+
         this.add(scorePanel);
         this.add(questionPanel);
         this.add(answers);
@@ -167,7 +169,6 @@ public class GameRunningView extends JPanel implements GameRunningViewModelListe
         this.add(summaryTriggerPanel);
         //  this is a small bit under the summary button to stop it clipping. Holy cook.
         this.add(Box.createRigidArea(new Dimension(0, 10)));
-        this.setBackground(Color.decode("#111B7C"));
     }
 
     @Override
