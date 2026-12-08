@@ -528,9 +528,6 @@ classDiagram
         score : int
     }
 ```
-
-### Sequence Diagrams
-
 ---
 
 ## How to Run

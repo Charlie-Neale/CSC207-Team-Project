@@ -1,0 +1,91 @@
+@startuml
+
+!theme plain
+top to bottom direction
+skinparam linetype ortho
+
+class Answer {
+  - primaryAnswer: String
+  - acceptedVariants: List<String>
+  - score: int
+  + isAccepted(String): boolean
+   score: int
+   primaryAnswer: String
+   acceptedVariants: List<String>
+}
+class AnswerFactory {
+  + create(String, List<String>, int): Answer
+}
+class Board {
+  - team2: Team
+  - activeTeam: int
+  - team1: Team
+  - currentQuestion: Question
+  - wrongCount: int
+  + changeActiveTeam(): void
+  + getTeam(int): Team
+   wrongCount: int
+   activeTeam: Team
+   currentQuestion: Question
+   team2: Team
+   team1: Team
+}
+class GameRecord {
+  - team1: Team
+  - rounds: List<RoundRecord>
+  - team2: Team
+  - playedAt: LocalDateTime
+  + getTeamScore(Team): int
+   rounds: List<RoundRecord>
+   playedAt: LocalDateTime
+   totalPoints: int
+   winner: String
+   team2: Team
+   team1: Team
+}
+class GuessRecord {
+  - pointsAwarded: int
+  - questionText: String
+  - guess: String
+  - teamName: String
+  - correct: boolean
+   pointsAwarded: int
+   teamName: String
+   questionText: String
+   correct: boolean
+   guess: String
+}
+class Question {
+  - correctAnswers: List<Answer>
+  - questionText: String
+  + getAnswerIndex(String): int
+  + verifyAnswer(String): int
+   answerPoints: ArrayList<Integer>
+   questionText: String
+   answerCount: int
+   correctAnswers: List<Answer>
+}
+class QuestionBuilder {
+  ~ questionText: String
+  + toQuestion(): Question
+  + addAnswer(String, List<String>, int): QuestionBuilder
+   questionText: String
+}
+class RoundRecord {
+  - roundNumber: int
+  - guesses: List<GuessRecord>
+  - questionText: String
+  + addGuess(GuessRecord): void
+   roundNumber: int
+   questionText: String
+   guesses: List<GuessRecord>
+}
+class Team {
+  - score: int
+  - name: String
+  + addPoints(int): void
+   name: String
+   score: int
+}
+
+@enduml
