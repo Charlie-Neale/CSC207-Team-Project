@@ -6,6 +6,7 @@ import use_case.load_question.LoadQuestionDataAccessInterface;
 import use_case.log_input.LogInputDataAccessInterface;
 import use_case.question_input.QuestionInputDataAccessInterface;
 import use_case.start_game.StartGameDataAccessInterface;
+import use_case.track_score.TrackScoreDataAccessInterface;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,7 +14,7 @@ import java.util.List;
 /**
  * In-memory implementation of the DAO for storing question data. This implementation is for testing purposes.
  */
-public class InMemoryDataAccessObject implements AddQuestionDataAccessInterface, LoadQuestionDataAccessInterface, LogInputDataAccessInterface, QuestionInputDataAccessInterface, StartGameDataAccessInterface {
+public class InMemoryDataAccessObject implements AddQuestionDataAccessInterface, LoadQuestionDataAccessInterface, LogInputDataAccessInterface, QuestionInputDataAccessInterface, StartGameDataAccessInterface, TrackScoreDataAccessInterface {
     private final List<Question> questions = new ArrayList<>();
     private final List<Boolean> questionUsed = new ArrayList<>();
 
@@ -132,5 +133,21 @@ public class InMemoryDataAccessObject implements AddQuestionDataAccessInterface,
         this.team2 = new Team(team2);
         this.currentBoard.setTeam1(this.team1);
         this.currentBoard.setTeam2(this.team2);
+    }
+
+    // Methods from TrackScoreDataAccessInterface
+    @Override
+    public Team findTeam(String teamName) {
+        if (this.team1 != null && this.team1.getName().equals(teamName)) {
+            return this.team1;
+        }
+        if (this.team2 != null && this.team2.getName().equals(teamName)) {
+            return this.team2;
+        }
+        return null;
+    }
+
+    @Override
+    public void saveTeam(Team team) {
     }
 }
