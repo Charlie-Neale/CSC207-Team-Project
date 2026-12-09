@@ -44,7 +44,7 @@ public class DatabaseDataAccessObject implements AddQuestionDataAccessInterface,
             this.teamCollection = this.database.getCollection("teams");
         }
         catch (Exception e) {
-            // TODO: figure out what to do when database connection fails.
+            throw new IllegalStateException("Failed to connect to database ", e);
         }
     }
 
